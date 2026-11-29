@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Services\LlmService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -12,7 +13,7 @@ class ChatAiFrontendContractTest extends TestCase
 
     public function test_login_token_is_accepted_by_chat_endpoint(): void
     {
-        $this->mock(\App\Services\LlmService::class, function ($mock) {
+        $this->mock(LlmService::class, function ($mock) {
             $mock->shouldReceive('chat')->once()->andReturn([
                 'content' => 'mocked',
                 'model' => 'test',
