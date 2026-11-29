@@ -7,7 +7,6 @@ use App\Http\Requests\ChatAiRequest;
 use App\Http\Resources\ChatAiResponseResource;
 use App\Models\AiLog;
 use App\Models\ChatMessage;
-use App\Models\ChatSession;
 use App\Services\LlmService;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
