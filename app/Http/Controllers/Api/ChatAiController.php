@@ -7,7 +7,6 @@ use App\Http\Requests\ChatAiRequest;
 use App\Http\Resources\ChatAiResponseResource;
 use App\Models\AiLog;
 use App\Models\ChatMessage;
-use App\Models\ChatSession;
 use App\Services\LlmService;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
@@ -21,11 +20,9 @@ class ChatAiController extends Controller
 
         // Resolve / create session
         if ($request->filled('session_id')) {
-            $session = ChatSession::findOrFail($request->integer('session_id'));
-            abort_unless((int) $session->user_id === (int) $user->id, 403, 'Forbidden session');
+            $session = $user->chatSessions()->findOrFail($request->integer('session_id'));
         } else {
-            $session = ChatSession::create([
-                'user_id' => $user->id,
+            $session = $user->chatSessions()->create([
                 'title' => Str::limit($prompt, 50),
             ]);
         }
